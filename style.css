@@ -1,0 +1,115 @@
+/* Body */
+body {
+    margin: 0;
+    background: #000;
+    color: #e0e0e0;
+    font-family: Georgia, serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fog */
+.fog {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: url("https://img.freepik.com/free-vector/red-grunge-heart-background_1048-699.jpg?t=st=1771003019~exp=1771006619~hmac=034a86a1ed57691abe1fc54c316abaae54d8bcf4be49d4ca8fe7b74dbd1142e7&w=1060");
+    opacity: 0.05;
+    animation: fogMove 60s linear infinite;
+}
+
+@keyframes fogMove {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-500px, -500px); }
+}
+
+/* Card */
+.card {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+    z-index: 2;
+}
+
+h1 {
+    color: #b00020;
+    letter-spacing: 1px;
+}
+
+p {
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+/* Buttons */
+button {
+    font-size: 18px;
+    padding: 10px 30px;
+    margin: 15px;
+    background: black;
+    color: #b00020;
+    border: 1px solid #500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    box-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
+}
+
+#yes { background: #200; }
+#no { background: #000; }
+
+/* Screamer image */
+#screamer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    display: none;
+    z-index: 9999;
+    animation: shake 0.15s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(5px,-5px); }
+    50% { transform: translate(-5px,5px); }
+    75% { transform: translate(5px,5px); }
+}
+
+/* Fade-in for Yes ending */
+.fade-in {
+    opacity: 0;
+    animation: fadeInSlow 5s ease forwards;
+}
+
+@keyframes fadeInSlow {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+/* Yes result background with your pink.jpg */
+.yes-result {
+    background: url("pink.jpg") no-repeat center center;
+    background-size: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #d43175;
+    font-family: Georgia, serif;
+}
